@@ -11,6 +11,7 @@
   :root[data-theme="dark"] { color-scheme: dark; }
   *, *::before, *::after { box-sizing: border-box; }
   body { margin: 0; }
+  :any-link { color: LinkText; }
   img { max-width: 100%; height: auto; }
   button, input, select { font: inherit; }
   [id] { scroll-margin-top: 2rem; }
