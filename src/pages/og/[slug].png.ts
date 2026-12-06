@@ -12,9 +12,12 @@ export const getStaticPaths = (async () => (await getPosts(false)).map(({ id, da
 }))) satisfies GetStaticPaths;
 
 let font: Promise<Buffer> | undefined;
+let avatar: Promise<string> | undefined;
 
 export const GET: APIRoute<{ title: string; date: string }> = async ({ props: { title, date } }) => {
   font ??= readFile('static/assets/font/KintoSans-Bold.ttf');
+  avatar ??= readFile('src/assets/og/kudoas-github-avatar.jpg')
+    .then((data) => `data:image/jpeg;base64,${data.toString('base64')}`);
   const svg = await satori({
     type: 'div',
     key: null,
@@ -53,7 +56,24 @@ export const GET: APIRoute<{ title: string; date: string }> = async ({ props: { 
         },
         {
           type: 'div',
-          props: { style: { color: '#525252', fontSize: 28, marginTop: 'auto' }, children: site.title },
+          props: {
+            style: { display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', marginTop: 'auto' },
+            children: [
+              {
+                type: 'div',
+                props: { style: { color: '#525252', fontSize: 28 }, children: site.title },
+              },
+              {
+                type: 'img',
+                props: {
+                  src: await avatar,
+                  width: 96,
+                  height: 96,
+                  style: { boxSizing: 'border-box', border: '3px solid #000', borderRadius: '50%', objectFit: 'cover' },
+                },
+              },
+            ],
+          },
         },
       ],
     },
