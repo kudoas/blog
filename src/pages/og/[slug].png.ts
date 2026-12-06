@@ -2,17 +2,18 @@ import { readFile } from 'node:fs/promises';
 import type { APIRoute, GetStaticPaths } from 'astro';
 import { Resvg } from '@resvg/resvg-js';
 import satori from 'satori';
+import { formatDate } from '../../lib/articles';
 import { getPosts } from '../../lib/content';
 import { site } from '../../site';
 
 export const getStaticPaths = (async () => (await getPosts(false)).map(({ id, data }) => ({
   params: { slug: id },
-  props: { title: data.title },
+  props: { title: data.title, date: formatDate(data.date) },
 }))) satisfies GetStaticPaths;
 
 let font: Promise<Buffer> | undefined;
 
-export const GET: APIRoute<{ title: string }> = async ({ props: { title } }) => {
+export const GET: APIRoute<{ title: string; date: string }> = async ({ props: { title, date } }) => {
   font ??= readFile('static/assets/font/KintoSans-Bold.ttf');
   const svg = await satori({
     type: 'div',
@@ -25,7 +26,6 @@ export const GET: APIRoute<{ title: string }> = async ({ props: { title } }) => 
         boxSizing: 'border-box',
         display: 'flex',
         flexDirection: 'column',
-        justifyContent: 'space-between',
         padding: '72px 76px 58px',
         backgroundColor: '#fff',
         color: '#171717',
@@ -33,6 +33,10 @@ export const GET: APIRoute<{ title: string }> = async ({ props: { title } }) => 
         fontWeight: 700,
       },
       children: [
+        {
+          type: 'div',
+          props: { style: { color: '#525252', fontSize: 24, marginBottom: 18 }, children: date },
+        },
         {
           type: 'div',
           props: {
@@ -49,7 +53,7 @@ export const GET: APIRoute<{ title: string }> = async ({ props: { title } }) => 
         },
         {
           type: 'div',
-          props: { style: { color: '#525252', fontSize: 28 }, children: site.title },
+          props: { style: { color: '#525252', fontSize: 28, marginTop: 'auto' }, children: site.title },
         },
       ],
     },
