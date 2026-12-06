@@ -22,8 +22,9 @@ const returnTaxonomies = [
 const { Content, headings } = await render(post);
 const toc = headings.filter(({ depth }) => depth >= 2 && depth <= 3);
 const longToc = toc.length > 10;
+const image = post.data.draft ? post.data.images[0] : `/og/${encodeURIComponent(post.id)}.png`;
 ---
-<BaseLayout title={post.data.title} description={post.data.description} image={post.data.images[0]} date={post.data.date} article noindex={post.data.draft}>
+<BaseLayout title={post.data.title} description={post.data.description} image={image} date={post.data.date} article noindex={post.data.draft}>
   <article class="post">
     <header class="post-header">
       <a href="/" data-article-return-link="top" data-return-taxonomies={JSON.stringify(returnTaxonomies)}>← 記事一覧</a>

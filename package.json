@@ -20,7 +20,8 @@
     "verify": "bun run textlint && bun run check && bun run test && bun run build && bun run test:build",
     "deploy": "bun run verify && cf deploy --prebuilt --mode production",
     "preview:worker": "cf dev",
-    "links:update": "bun scripts/update-link-metadata.ts"
+    "links:update": "bun scripts/update-link-metadata.ts",
+    "og:sync": "bun run build && node scripts/sync-og-images.ts"
   },
   "license": "MIT",
   "bugs": {
@@ -41,12 +42,14 @@
   },
   "devDependencies": {
     "@playwright/test": "1.65.2",
+    "@resvg/resvg-js": "2.6.2",
     "@types/node": "26.6.11",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "cf": "1.0.0-beta.28",
     "cheerio": "1.2.0",
     "pagefind": "1.6.0",
+    "satori": "0.64.3",
     "textlint": "16.1.4",
     "textlint-rule-preset-ja-spacing": "3.1.0",
     "textlint-rule-preset-ja-technical-writing": "12.1.0",

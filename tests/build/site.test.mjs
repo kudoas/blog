@@ -67,9 +67,12 @@ test('each Markdown article retains its URL, metadata, image paths and heading a
     assert.equal($('link[rel="canonical"]').attr('href'), `https://blog.da1chi.net/posts/${id}/`);
     assert.equal($('meta[property="og:type"]').attr('content'), 'article');
     assert.ok($('meta[name="description"]').attr('content'));
-    const image = $('meta[property="og:image"]').attr('content');
-    assert.ok(image.startsWith('https://blog.da1chi.net/'));
-    assert.ok(existsSync(`${output}${new URL(image).pathname}`));
+    const imagePath = `/og/${encodeURIComponent(id)}.png`;
+    assert.equal($('meta[property="og:image"]').attr('content'), `https://blog.da1chi.net${imagePath}`);
+    const image = readFileSync(`${output}/og/${id}.png`);
+    assert.equal(image.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', imagePath);
+    assert.equal(image.readUInt32BE(16), 1200, imagePath);
+    assert.equal(image.readUInt32BE(20), 630, imagePath);
     for (const a of $('.toc a').toArray()) {
       const fragment = $(a).attr('href').slice(1);
       assert.ok($('[id]').toArray().some((heading) => $(heading).attr('id') === fragment), fragment);
@@ -115,6 +118,7 @@ test('legacy public assets remain available at their original paths', () => {
     'gallery/photo/beach.jpg',
     'images/header/background.jpg',
     'manifest.json',
+    'tcard/async-nodejs.png',
   ]) {
     assert.ok(existsSync(`${output}/${path}`), path);
   }
