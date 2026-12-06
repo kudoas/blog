@@ -4,20 +4,20 @@ import { existsSync, readFileSync } from 'node:fs';
 import { load } from 'cheerio';
 import { posts, external } from '../fixtures/content.ts';
 
-const output = '.cloudflare/output/v0/workers/default/assets';
+const output = '.cloudflare/output/v1/workers/default/assets';
 
 const page = (path) => load(readFileSync(`${output}/${path}`, 'utf8'));
 
 test('packages an assets-only Worker with search and legacy redirects', () => {
-  const config = JSON.parse(readFileSync('.cloudflare/output/v0/workers/default/worker.config.json', 'utf8'));
-  const root = JSON.parse(readFileSync('.cloudflare/output/v0/config.json', 'utf8'));
+  const config = JSON.parse(readFileSync('.cloudflare/output/v1/workers/default/worker.config.json', 'utf8'));
+  const root = JSON.parse(readFileSync('.cloudflare/output/v1/config.json', 'utf8'));
   assert.equal(config.name, 'tech-blog');
   assert.equal(config.assets.htmlHandling, 'force-trailing-slash');
   assert.equal(config.assets.notFoundHandling, '404-page');
   assert.equal(root.buildContext.isPreview, false);
   assert.equal(root.buildContext.mode, 'production');
   assert.equal(config.manifest, undefined);
-  assert.equal(existsSync('.cloudflare/output/v0/workers/default/bundle'), false);
+  assert.equal(existsSync('.cloudflare/output/v1/workers/default/bundle'), false);
   assert.deepEqual(Object.values(config.env).map(({ type }) => type), ['assets']);
   assert.equal(readFileSync(`${output}/_redirects`, 'utf8'), readFileSync('static/_redirects', 'utf8'));
   assert.ok(existsSync(`${output}/pagefind/pagefind.js`));

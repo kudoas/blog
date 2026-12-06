@@ -90,7 +90,7 @@ Zenn に限らず任意の掲載先を `source` に指定できます。
 RSS にはこのブログの Markdown 記事のみ含めます。
 
 `bun run build` は `cf build` から Astro を実行し、ビルド完了フックで Pagefind の索引を生成します。
-HTML と索引は `.cloudflare/output/v0/workers/default/assets/` に出力します。
+HTML と索引は `.cloudflare/output/v1/workers/default/assets/` に出力します。
 公開記事だけを対象とし、目次・ナビゲーション・一覧ページは索引に含めません。
 記事を更新したら再ビルドして、HTML と索引を一緒に公開してください。
 
@@ -176,7 +176,7 @@ API トークンには対象アカウントの Workers 編集権限が必要で�
 変更を公開した後は記事 URL、`_redirects`、404、RSS、OGP を確認してください。
 公開経路の切り替え判断と当時の手順は ADR に残しています。
 
-`bun run build` で `.cloudflare/output/v0/` を生成し、
+`bun run build` で `.cloudflare/output/v1/` を生成し、
 `bun x cf deploy --prebuilt --mode production --dry-run` でアップロードせずに検証できます。
 `bun run preview:worker` は `cf dev` で開発サーバーを起動します。
 `cf` は Node.js で実行してください。Bun は依存管理とスクリプト実行に使用します。

@@ -5,7 +5,7 @@ import { load } from 'cheerio';
 import { posts } from '../fixtures/content.ts';
 import { linkKey, validateLinkMetadata } from '../../src/lib/markdown/link-metadata.ts';
 
-const assets = '.cloudflare/output/v0/workers/default/assets';
+const assets = '.cloudflare/output/v1/workers/default/assets';
 const metadata = validateLinkMetadata(JSON.parse(readFileSync('content/link-metadata.json', 'utf8')));
 
 test('renders cached link titles and external favicon URLs in static article HTML', () => {
