@@ -54,6 +54,12 @@ draft: true
 公開記事の OGP 画像は、記事タイトルと公開日を使ってビルド時に `/og/<slug>.png` へ生成します。
 以前のカード画像は `/tcard/` 以下の URL で引き続き配信します。
 
+記事や画像テンプレートが `main` で変わると、GitHub Actions が
+[各記事の PNG](docs/development/og-images/) と [画像一覧](docs/development/ogp-preview.png) を更新します。
+差分があるときに署名付きコミットを作成し、生成物の更新 PR を開きます。
+この PR の CI について、GitHub が実行承認を求める場合があります。
+ローカルでは `bun run og:sync` で同じファイルを更新できます。
+
 外部記事は `content/external.yaml` に1件ずつ追記します。`id` は重複しない
 kebab-case とし、`title`、`url`、`date`、`source` は必須です。
 `icon`、`tags`、`categories`、`description` は省略できます。外部記事の `icon` も一覧に表示します。

@@ -20,7 +20,8 @@
     "verify": "bun run textlint && bun run check && bun run test && bun run build && bun run test:build",
     "deploy": "bun run verify && cf deploy --prebuilt --mode production",
     "preview:worker": "cf dev",
-    "links:update": "bun scripts/update-link-metadata.ts"
+    "links:update": "bun scripts/update-link-metadata.ts",
+    "og:sync": "bun run build && node scripts/sync-og-images.ts"
   },
   "license": "MIT",
   "bugs": {
