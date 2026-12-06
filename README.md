@@ -41,7 +41,6 @@ description: 記事の説明
 tags: [Astro, React]
 categories: [DEV]
 draft: true
-images: [tcard/example.png]
 ---
 ```
 
@@ -52,7 +51,8 @@ images: [tcard/example.png]
 `draft: true` は開発プレビューだけで表示します。公開時に `false` に変更してください。
 古い記事のように `draft` がない場合は公開記事として扱います。
 画像は `static/` に置き、`/posts/example.png` などのルート相対 URL で参照します。
-既存記事の画像 URL とカード画像は維持しています。
+公開記事の OGP 画像は、記事タイトルを使ってビルド時に `/og/<slug>.png` へ生成します。
+以前のカード画像は `/tcard/` 以下の URL で引き続き配信します。
 
 外部記事は `content/external.yaml` に1件ずつ追記します。`id` は重複しない
 kebab-case とし、`title`、`url`、`date`、`source` は必須です。
