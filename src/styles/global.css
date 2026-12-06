@@ -62,7 +62,7 @@
   .list-status { display: flex; align-items: baseline; flex-wrap: wrap; gap: .25rem .75rem; margin-block: 1.25rem 1.5rem; font-size: .875rem; }
   .list-status p { margin: 0; }
   .article-list { list-style: none; padding: 0; margin: 0; }
-  .article-list > li + li { margin-block-start: 1.75rem; }
+  .article-list > li + li { margin-block-start: 2.25rem; }
   .article-summary h2 { margin-block: .125rem; font-size: 1.125rem; line-height: 1.5; }
   .article-date, .article-meta, .post-meta, .post-tags { font-size: .875rem; }
   .article-icon, .post-icon { margin-inline-end: .35em; }
