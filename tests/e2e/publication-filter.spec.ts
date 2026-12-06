@@ -30,7 +30,7 @@ test('combines full-text and tags and retains conditions in the search dialog', 
   await expectURLs(page, ['https://tech.classi.jp/entry/2023/10/04/180000']);
   await page.getByRole('radio', { name: '個人記事', exact: true }).check();
   await expectURLs(page, ['https://zenn.dev/da1chi/articles/939f27321ba016']);
-  await page.getByRole('link', { name: '検索を開く' }).click();
+  await page.getByRole('navigation', { name: 'メインナビゲーション' }).getByRole('link', { name: '記事', exact: true }).press('Control+k');
   const dialog = page.getByRole('dialog');
   await expect(dialog.getByRole('searchbox')).toHaveValue('Renovate');
   await dialog.getByRole('button', { name: '検索する' }).click();
@@ -43,7 +43,7 @@ test('retains classification when returning from an article and traversing histo
   await page.goto('/?q=Error&tag=react&publication=personal');
   await page.getByRole('link', { name: 'Error BoundaryをFunction Componentで扱う', exact: true }).click();
   await expect(page.locator('[data-article-return-link="top"]')).toHaveAttribute('href', '/?q=Error&tag=react&publication=personal');
-  await page.getByRole('link', { name: '検索を開く' }).click();
+  await page.getByRole('navigation', { name: 'メインナビゲーション' }).getByRole('link', { name: '記事', exact: true }).press('Control+k');
   await expect(page.getByRole('dialog').getByRole('searchbox')).toHaveValue('Error');
   await page.getByRole('button', { name: '検索を閉じる' }).click();
   await expect(page.getByRole('dialog')).toBeHidden();
