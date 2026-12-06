@@ -7,7 +7,7 @@
     position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    border: 1px solid var(--code-border);
+    border: var(--prose-border);
     background: light-dark(var(--shiki-light-bg, Canvas), var(--shiki-dark-bg, Canvas));
   }
   .code-copy { align-self: start; display: grid; place-items: center; width: 44px; height: 44px; margin: var(--copy-inset); }
