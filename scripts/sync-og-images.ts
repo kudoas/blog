@@ -3,7 +3,7 @@ import { posix } from 'node:path';
 import { Resvg } from '@resvg/resvg-js';
 import { load } from 'cheerio';
 
-const assetsDirectory = '.cloudflare/output/v0/workers/default/assets';
+const assetsDirectory = '.cloudflare/output/v1/workers/default/assets';
 const archiveDirectory = 'docs/development/og-images';
 const previewPath = 'docs/development/ogp-preview.png';
 

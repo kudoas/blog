@@ -5,7 +5,7 @@ import { load } from 'cheerio';
 import { parse } from 'yaml';
 import { posts } from '../fixtures/content.ts';
 
-const assets = '.cloudflare/output/v0/workers/default/assets';
+const assets = '.cloudflare/output/v1/workers/default/assets';
 const normalized = (value) => value.normalize('NFKC').toLocaleLowerCase('ja').trim().replace(/\s+/g, '-');
 const external = parse(readFileSync('content/external.yaml', 'utf8'));
 const items = [...posts.map((p) => ({ ...p.data, url: `/posts/${p.id}/` })), ...external];

@@ -18,7 +18,7 @@ const property = (style, name) => style.match(new RegExp(`(?:^|;)\\s*${name}:\\s
 test('published syntax tokens meet normal-text contrast in both generated themes', () => {
   let tokens = 0;
   for (const { id } of posts) {
-    const $ = load(readFileSync(`.cloudflare/output/v0/workers/default/assets/posts/${id}/index.html`, 'utf8'));
+    const $ = load(readFileSync(`.cloudflare/output/v1/workers/default/assets/posts/${id}/index.html`, 'utf8'));
     for (const pre of $('.prose pre.astro-code').toArray()) {
       const base = $(pre).attr('style');
       for (const theme of ['light', 'dark']) {
