@@ -39,7 +39,7 @@ function initializeCodeCopy() {
 
     let copying = false;
     let resetTimer: number | undefined;
-    function showState(state: 'idle' | 'copying' | 'copied' | 'failed', message: string) {
+    function showState(state: 'idle' | 'copied' | 'failed', message: string) {
       button.dataset.state = state;
       status.dataset.state = state;
       status.textContent = message;
@@ -52,7 +52,6 @@ function initializeCodeCopy() {
       window.clearTimeout(resetTimer);
       if (resetTimer !== undefined) resetTimers.delete(resetTimer);
       button.setAttribute('aria-busy', 'true');
-      showState('copying', 'コピー中…');
       try {
         if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
         await navigator.clipboard.writeText(code.textContent ?? '');

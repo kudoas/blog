@@ -135,11 +135,7 @@ for (const theme of ['light', 'dark'] as const) {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.screenshot({ path: testInfo.outputPath(`${theme}-article.png`), fullPage: true });
     const { canvas, text, link, code } = await page.evaluate(() => {
-      const sample = document.createElement('span');
-      sample.style.backgroundColor = 'Canvas';
-      document.body.append(sample);
-      const canvas = getComputedStyle(sample).backgroundColor;
-      sample.remove();
+      const canvas = getComputedStyle(document.documentElement).backgroundColor;
       const codeStyle = getComputedStyle(document.querySelector('.prose pre')!);
       return {
         canvas,

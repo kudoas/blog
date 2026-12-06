@@ -34,6 +34,28 @@ test('copies only the selected code, preserves whitespace, and works with the ke
   expect(secondSource).not.toBe(source);
 });
 
+test('shows the copy result directly without resizing the code frame', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator.clipboard, 'writeText', {
+      value: () => new Promise<void>(resolve => {
+        window.addEventListener('finish-copy', () => resolve(), { once: true });
+      }),
+    });
+  });
+  await page.goto(article);
+  const frame = page.locator('.code-frame').first();
+  const button = frame.getByRole('button', { name: 'コードをコピー' });
+  const feedback = frame.locator('.code-copy-feedback');
+  await button.scrollIntoViewIfNeeded();
+  const bounds = await frame.boundingBox();
+  await button.click();
+  await expect(button).toHaveAttribute('aria-busy', 'true');
+  await expect(feedback).toBeEmpty();
+  await page.evaluate(() => window.dispatchEvent(new Event('finish-copy')));
+  await expect(feedback).toHaveText('コピーしました');
+  expect(await frame.boundingBox()).toEqual(bounds);
+});
+
 for (const unavailable of [false, true]) {
   test(`explains manual copying when the clipboard is ${unavailable ? 'unavailable' : 'denied'}`, async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 844 });

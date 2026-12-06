@@ -53,7 +53,7 @@ test('cross-fades client navigation and history while retaining theme, copy and 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('#React');
   await page.goForward();
   await expectTransition(page, '/posts/func-error-boundary/');
-  await page.getByRole('link', { name: '検索を開く' }).click();
+  await page.getByRole('navigation', { name: 'メインナビゲーション' }).getByRole('link', { name: '記事', exact: true }).press('Control+k');
   await expect(page.getByRole('dialog')).toBeVisible();
   expect(await page.evaluate(() => performance.timeOrigin)).toBe(documentOrigin);
   await page.keyboard.press('Escape');
@@ -144,7 +144,7 @@ test('keeps incoming controls usable while the comment client is still loading',
     await expect(page.locator('.code-copy').first()).toBeVisible();
     await page.getByRole('radio', { name: 'ダーク', exact: true }).click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-    await page.getByRole('link', { name: '検索を開く' }).click();
+    await page.getByRole('navigation', { name: 'メインナビゲーション' }).getByRole('link', { name: '記事', exact: true }).press('Control+k');
     await expect(page.getByRole('dialog')).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(page.getByRole('dialog')).not.toBeVisible();
@@ -161,6 +161,6 @@ test('swaps pages without animation when the browser has no View Transition API'
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('タグから探す');
   expect(await page.evaluate(() => performance.timeOrigin)).toBe(origin);
   await expect(page.locator('html')).toHaveCSS('animation-name', 'none');
-  await page.getByRole('link', { name: '検索を開く' }).click();
+  await page.getByRole('navigation', { name: 'メインナビゲーション' }).getByRole('link', { name: '記事', exact: true }).press('Control+k');
   await expect(page.getByRole('dialog')).toBeVisible();
 });
