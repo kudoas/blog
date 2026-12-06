@@ -3,7 +3,7 @@
 @layer base {
   :root {
     color-scheme: light dark;
-    font-family: system-ui, sans-serif;
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", system-ui, sans-serif;
     line-height: 1.65;
     overflow-wrap: anywhere;
   }
