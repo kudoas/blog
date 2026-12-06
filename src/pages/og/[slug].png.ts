@@ -67,8 +67,8 @@ export const GET: APIRoute<{ title: string; date: string }> = async ({ props: { 
                 type: 'img',
                 props: {
                   src: await avatar,
-                  width: 96,
-                  height: 96,
+                  width: 120,
+                  height: 120,
                   style: { boxSizing: 'border-box', border: '3px solid #000', borderRadius: '50%', objectFit: 'cover' },
                 },
               },
