@@ -46,7 +46,7 @@
     "@types/node": "26.6.12",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
-    "cf": "1.0.0",
+    "cf": "1.1.0",
     "cheerio": "1.2.0",
     "pagefind": "1.6.0",
     "satori": "0.64.3",
